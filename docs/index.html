@@ -112,8 +112,8 @@ footer{max-width:1100px;margin:64px auto 0;padding:24px;border-top:1px solid var
   <div class="tablewrap"><table>
     <tr><th data-i18n="time">Time</th><th data-i18n="q">Typical items</th><th data-i18n="food">Food status</th><th data-i18n="drink">Drink status</th></tr>
     <tr><td class="t1">15 <span data-i18n="min">min</span></td><td data-i18n="e.0">Produce, small packs, alcohol</td><td data-i18n="f.0">Fed</td><td data-i18n="d.0">Hydrated</td></tr>
-    <tr><td class="t2">30 <span data-i18n="min">min</span></td><td data-i18n="e.1">Restaurant meals, combo packs, tea, coffee, soft drinks</td><td data-i18n="f.1">Well Fed</td><td data-i18n="d.1">Well Hydrated</td></tr>
-    <tr><td class="t3">60 <span data-i18n="min">min</span></td><td data-i18n="e.2">Cooked food and crafted drinks</td><td data-i18n="f.2">Very Well Fed</td><td data-i18n="d.2">Very Well Hydrated</td></tr>
+    <tr><td class="t2">30 <span data-i18n="min">min</span></td><td data-i18n="e.1">Everyday meals, meats, multipacks, tea, coffee, soft drinks</td><td data-i18n="f.1">Well Fed</td><td data-i18n="d.1">Well Hydrated</td></tr>
+    <tr><td class="t3">60 <span data-i18n="min">min</span></td><td data-i18n="e.2">Elaborate recipes and crafted drinks</td><td data-i18n="f.2">Very Well Fed</td><td data-i18n="d.2">Very Well Hydrated</td></tr>
   </table></div>
   <p class="note" data-i18n="note1">Every item shows its own time. The bonuses are those of the base game, the same for the three qualities. It needs the Sustenance option turned on in Gameplay Options.</p>
 </section>
@@ -125,7 +125,7 @@ footer{max-width:1100px;margin:64px auto 0;padding:24px;border-top:1px solid var
     <tr><th data-i18n="left">Time left</th><th data-i18n="have">You have</th><th data-i18n="res">You keep</th></tr>
     <tr><td>50 <span data-i18n="min">min</span></td><td data-i18n="x.0">an orange (15 min)</td><td class="t3">50 <span data-i18n="min">min</span></td></tr>
     <tr><td>5 <span data-i18n="min">min</span></td><td data-i18n="x.1">an orange (15 min)</td><td class="t3">15 <span data-i18n="min">min</span></td></tr>
-    <tr><td>5 <span data-i18n="min">min</span></td><td data-i18n="x.2">a cooked meal (60 min)</td><td class="t3">60 <span data-i18n="min">min</span></td></tr>
+    <tr><td>5 <span data-i18n="min">min</span></td><td data-i18n="x.2">an elaborate dish (60 min)</td><td class="t3">60 <span data-i18n="min">min</span></td></tr>
   </table></div>
   <div style="height:20px"></div>
   <div class="cards">
@@ -175,8 +175,8 @@ const I18N = {
   "food": "Food status",
   "drink": "Drink status",
   "e.0": "Produce, small packs, alcohol",
-  "e.1": "Restaurant meals, combo packs, tea, coffee, soft drinks",
-  "e.2": "Cooked food and crafted drinks",
+  "e.1": "Everyday meals, meats, multipacks, tea, coffee, soft drinks",
+  "e.2": "Elaborate recipes and crafted drinks",
   "f.0": "Fed",
   "f.1": "Well Fed",
   "f.2": "Very Well Fed",
@@ -190,7 +190,7 @@ const I18N = {
   "res": "You keep",
   "x.0": "an orange (15 min)",
   "x.1": "an orange (15 min)",
-  "x.2": "a cooked meal (60 min)",
+  "x.2": "an elaborate dish (60 min)",
   "min": "min",
   "c.0.0": "The longer one stays",
   "c.0.1": "A snack after a good meal does not shorten it. You still get the other effects of the snack.",
@@ -229,8 +229,8 @@ const I18N = {
   "food": "Estado de comida",
   "drink": "Estado de bebida",
   "e.0": "Fruta y verdura, envases pequeños, alcohol",
-  "e.1": "Platos de restaurante, menús, té, café, refrescos",
-  "e.2": "Comida cocinada y bebidas preparadas",
+  "e.1": "Comidas corrientes, carnes, multipacks, té, café, refrescos",
+  "e.2": "Recetas elaboradas y bebidas preparadas",
   "f.0": "Alimentado",
   "f.1": "Bien alimentado",
   "f.2": "Muy bien alimentado",
@@ -244,7 +244,7 @@ const I18N = {
   "res": "Te quedas con",
   "x.0": "una naranja (15 min)",
   "x.1": "una naranja (15 min)",
-  "x.2": "un plato cocinado (60 min)",
+  "x.2": "un plato elaborado (60 min)",
   "min": "min",
   "c.0.0": "Se queda el más largo",
   "c.0.1": "Picar algo después de una buena comida no la acorta. Los demás efectos de lo que piques se aplican igual.",
@@ -283,8 +283,8 @@ const I18N = {
   "food": "État (nourriture)",
   "drink": "État (boisson)",
   "e.0": "Fruits et légumes, petits paquets, alcool",
-  "e.1": "Plats de restaurant, menus, thé, café, sodas",
-  "e.2": "Plats cuisinés et boissons préparées",
+  "e.1": "Plats courants, viandes, multipacks, thé, café, sodas",
+  "e.2": "Recettes élaborées et boissons préparées",
   "f.0": "Nourri",
   "f.1": "Bien nourri",
   "f.2": "Très bien nourri",
@@ -298,7 +298,7 @@ const I18N = {
   "res": "Vous gardez",
   "x.0": "une orange (15 min)",
   "x.1": "une orange (15 min)",
-  "x.2": "un plat cuisiné (60 min)",
+  "x.2": "un plat élaboré (60 min)",
   "min": "min",
   "c.0.0": "Le plus long reste",
   "c.0.1": "Un en-cas après un bon repas ne le raccourcit pas. Ses autres effets s’appliquent quand même.",
@@ -337,8 +337,8 @@ const I18N = {
   "food": "Status (Essen)",
   "drink": "Status (Trinken)",
   "e.0": "Obst und Gemüse, kleine Packungen, Alkohol",
-  "e.1": "Restaurantgerichte, Menüs, Tee, Kaffee, Limonaden",
-  "e.2": "Gekochte Gerichte und zubereitete Getränke",
+  "e.1": "Alltagsgerichte, Fleisch, Multipacks, Tee, Kaffee, Limonaden",
+  "e.2": "Aufwendige Rezepte und zubereitete Getränke",
   "f.0": "Gesättigt",
   "f.1": "Gut gesättigt",
   "f.2": "Sehr gut gesättigt",
@@ -352,7 +352,7 @@ const I18N = {
   "res": "Du behältst",
   "x.0": "eine Orange (15 Min)",
   "x.1": "eine Orange (15 Min)",
-  "x.2": "ein gekochtes Gericht (60 Min)",
+  "x.2": "ein aufwendiges Gericht (60 Min)",
   "min": "Min",
   "c.0.0": "Der längere bleibt",
   "c.0.1": "Ein Snack nach einer guten Mahlzeit verkürzt sie nicht. Seine übrigen Effekte wirken trotzdem.",
@@ -391,8 +391,8 @@ const I18N = {
   "food": "Stato (cibo)",
   "drink": "Stato (bevande)",
   "e.0": "Frutta e verdura, confezioni piccole, alcol",
-  "e.1": "Piatti da ristorante, menù, tè, caffè, bibite",
-  "e.2": "Piatti cucinati e bevande preparate",
+  "e.1": "Pasti comuni, carni, multipack, tè, caffè, bibite",
+  "e.2": "Ricette elaborate e bevande preparate",
   "f.0": "Nutrito",
   "f.1": "Ben nutrito",
   "f.2": "Molto ben nutrito",
@@ -406,7 +406,7 @@ const I18N = {
   "res": "Ti restano poi",
   "x.0": "un’arancia (15 min)",
   "x.1": "un’arancia (15 min)",
-  "x.2": "un piatto cucinato (60 min)",
+  "x.2": "un piatto elaborato (60 min)",
   "min": "min",
   "c.0.0": "Resta il più lungo",
   "c.0.1": "Uno spuntino dopo un buon pasto non lo accorcia. Gli altri effetti dello spuntino si applicano comunque.",

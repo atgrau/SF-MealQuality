@@ -13,8 +13,10 @@ Better food and drink keep you fed and hydrated for longer. In the base game eve
 | Time | Typical items | Food status | Drink status |
 |---|---|---|---|
 | 15 min | Produce, small packs, alcohol | Fed | Hydrated |
-| 30 min | Restaurant meals, combo packs, tea, coffee, soft drinks | Well Fed | Well Hydrated |
-| 60 min | Cooked food and crafted drinks | Very Well Fed | Very Well Hydrated |
+| 30 min | Everyday meals, meats, multipacks, tea, coffee, soft drinks | Well Fed | Well Hydrated |
+| 60 min | Elaborate recipes and crafted drinks | Very Well Fed | Very Well Hydrated |
+
+The time depends on the dish, not on where you get it: some restaurants sell 60-minute food, and a few recipes you can cook give 30.
 
 Every item shows its own time. The bonuses are those of the base game, the same for the three qualities.
 
@@ -26,7 +28,7 @@ The mod needs the Sustenance option turned on in Gameplay Options.
 |---|---|---|
 | 50 min | An orange (15 min) | 50 min |
 | 5 min | An orange (15 min) | 15 min |
-| 5 min | A cooked meal (60 min) | 60 min |
+| 5 min | An elaborate dish (60 min) | 60 min |
 
 The longer status stays, and times do not add up. Food and drink are separate. The other effects of what you eat always apply.
 
