@@ -28,6 +28,7 @@ GlobalVariable ChangedDuration
 float OriginalDuration
 
 float PendingSeconds = 10.0 Const
+float HoldSeconds = 1.5 Const
 int FirstRepairID = 1 Const
 int SecondRepairID = 2 Const
 
@@ -129,6 +130,8 @@ Function Repair(Actor akPlayer, bool abFood)
 		Utility.Wait(0.1)
 		tries += 1
 	endwhile
+	; The game can read the duration again just after the effect starts
+	Utility.Wait(HoldSeconds)
 	RestoreDuration()
 EndFunction
 
