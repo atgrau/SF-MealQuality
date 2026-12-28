@@ -56,6 +56,7 @@ The plugin is generated from `Starfield.esm`, with no manual Creation Kit work. 
 - **How the game works**: every food and drink item has one of six shared effects, `PEO_ConsumePotion_{Food|Drink}_Tier_{1|2|3}_Effect`. It makes the player consume a hidden potion that gives the status, and the potion takes its duration from a global. The game has a potion and a global for each tier, but its six effects all use the Tier 1 potion.
 - **Tiers**: each effect now uses the potion and the global (`PEO_Sus_Dur_Tier_{1|2|3}_ALL`) of its own tier.
 - **Overlap**: on its own, the game replaces a long status with a shorter one. `MealQualityConsume` replaces the script of the six effects and asks the quest `MealQualityQuest`, which compares the new duration with the time left. The time left is read from a hidden effect that lasts as long as the status, tracked by `MealQualityTimer`.
+- **Loading a save**: the game brings back a shorter status hidden under the longer one, so a few seconds after loading the quest applies the longer one again with the time it had left. For this the duration globals are no longer constant. The game can also run the effect of a recent meal again; it is recognized by its elapsed time and ignored.
 - **Texts**: item texts come from the game's own translations, with the new minutes. Only the status names are new.
 - **Small fixes**: the Tier 1 food potion used the Tier 2 duration for its health bonus, and only that potion showed the "+30% Health" line.
 
@@ -79,6 +80,7 @@ Durations and status names are at the top of `src\build.js`. The plugin and the 
 src/        Papyrus scripts, plugin generator and build script
 images/     Mod page images
 docs/       Website
+release/    Files of each version
 ```
 
 ## License

@@ -47,8 +47,11 @@ const CONSUME = {
 const TIMER = { 0x2ee5c4: true, 0x2ee5bd: true, 0x2ee5ef: true, 0x2ee992: false, 0x2ee995: false, 0x2ee994: false };
 const FOOD_POTION = { 1: 0x313281, 2: 0x2ee09e, 3: 0x313266 };
 const DRINK_POTION = { 1: 0x2ee98f, 2: 0x2ee801, 3: 0x2ee09c };
+const FOOD_TIMER = { 1: 0x2ee5c4, 2: 0x2ee5bd, 3: 0x2ee5ef };
+const DRINK_TIMER = { 1: 0x2ee992, 2: 0x2ee995, 3: 0x2ee994 };
 const DURATION_OF = { 1: 0x313264, 2: 0x31324b, 3: 0x2ee14c };
 const HEALTH = 0x2edfe1, HEALTH_LINE = 0x2efd75; // the bonus, and its visible text
+const FLAG_CONSTANT = 0x40; // record flag of a GLOB
 const QUEST = 0x01000800; // first own record: file index 1
 const wanted = new Set([DURATION, DESCRIPTION, CONSUME, TIMER].flatMap(o => Object.keys(o).map(Number))
   .concat(Object.values(FOOD_POTION), Object.values(DRINK_POTION)));
@@ -58,13 +61,15 @@ const u32 = v => { const b = Buffer.alloc(4); b.writeUInt32LE(v >>> 0); return b
 const sub = (type, data) => { const h = Buffer.alloc(6); h.write(type, 'latin1'); h.writeUInt16LE(data.length, 4); return Buffer.concat([h, data]); };
 const die = m => { console.error('ERROR: ' + m); process.exit(1); };
 
-// Script attachments (VMAD). Properties: { name: FormID } or { name: boolean }
+// Script attachments (VMAD). Properties: { name: FormID }, { name: [FormIDs] } or { name: boolean }
 const str = s => { const b = Buffer.alloc(2 + s.length); b.writeUInt16LE(s.length); b.write(s, 2, 'latin1'); return b; };
 const u16 = v => { const b = Buffer.alloc(2); b.writeUInt16LE(v); return b; };
 const vmad = (script, props) => Buffer.concat([u16(6), u16(2), u16(1), str(script), Buffer.from([0]), u16(Object.keys(props).length),
   ...Object.entries(props).flatMap(([name, v]) => typeof v === 'boolean'
     ? [str(name), Buffer.from([5, 1, v ? 1 : 0])]
-    : [str(name), Buffer.from([1, 1]), u16(0), u16(0xffff), u32(v)])]);
+    : Array.isArray(v)
+      ? [str(name), Buffer.from([11, 1]), u32(v.length), ...v.flatMap(id => [u16(0), u16(0xffff), u32(id)])]
+      : [str(name), Buffer.from([1, 1]), u16(0), u16(0xffff), u32(v)])]);
 
 function readRecords(file) {
   const fd = fs.openSync(file, 'r'), size = fs.fstatSync(fd).size;
@@ -139,7 +144,7 @@ for (const [id, r] of records) {
   const tier = DESCRIPTION[id], foodTier = tierOf(FOOD_POTION, id), drinkTier = tierOf(DRINK_POTION, id);
   if (CONSUME[id]) {
     const [food, t] = CONSUME[id];
-    field(r, 'VMAD')[1] = vmad('MealQualityConsume', { Manager: QUEST, StatusPotion: (food ? FOOD_POTION : DRINK_POTION)[t], Duration: DURATION_OF[t], IsFood: food });
+    field(r, 'VMAD')[1] = vmad('MealQualityConsume', { Manager: QUEST, StatusPotion: (food ? FOOD_POTION : DRINK_POTION)[t], Duration: DURATION_OF[t], TimerEffect: (food ? FOOD_TIMER : DRINK_TIMER)[t], IsFood: food });
   }
   if (id in TIMER) {
     if (field(r, 'VMAD')) die('unexpected script on ' + id.toString(16));
@@ -149,6 +154,8 @@ for (const [id, r] of records) {
     const line = healthLine.map(([type, d]) => [type, type === 'ZNAM' ? u32(DURATION_OF[foodTier]) : type === 'MUID' ? u32(0x20) : Buffer.from(d)]);
     r.fields.splice(r.fields.findIndex(f => f[0] === 'EFID'), 0, ...line);
   }
+  // The game marks the durations as constant: the script could not change them.
+  if (DURATION[id]) r.header.writeUInt32LE((r.header.readUInt32LE(8) & ~FLAG_CONSTANT) >>> 0, 8);
   let effect = 0, healthFixed = 0;
   for (const f of r.fields) {
     const [type, data] = f;
@@ -173,7 +180,7 @@ const questHeader = Buffer.alloc(24); questHeader.write('QUST', 'latin1'); quest
 records.set(QUEST, { type: 'QUST', header: questHeader, fields: [
   ['EDID', Buffer.from('MealQualityQuest\0', 'latin1')],
   // Script, then: fragment version 3, no fragments, no fragment script, no alias scripts
-  ['VMAD', Buffer.concat([vmad('MealQualityQuest', {}), Buffer.from([3, 0, 0, 0, 0, 0, 0])])],
+  ['VMAD', Buffer.concat([vmad('MealQualityQuest', { FoodEffects: Object.values(FOOD_TIMER), DrinkEffects: Object.values(DRINK_TIMER) }), Buffer.from([3, 0, 0, 0, 0, 0, 0])])],
   ['DNAM', Buffer.from('110000000000000000000000', 'hex')], // start game enabled
   ['NEXT', Buffer.alloc(0)], ['ANAM', u32(0)],
 ] });
