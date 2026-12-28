@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meal Quality · Starfield mod</title>
+<meta name="description" content="Better food and drink keep you fed and hydrated for longer: 15, 30 or 60 minutes, by quality. In all 9 languages of the game.">
+<meta property="og:title" content="Meal Quality · Starfield mod">
+<meta property="og:description" content="Better food and drink keep you fed and hydrated for longer: 15, 30 or 60 minutes, by quality. In all 9 languages of the game.">
+<meta property="og:image" content="https://atgrau.github.io/SF-MealQuality/img/thumbnail.jpg">
+<style>
+:root{
+  --bg:#05080d; --panel:#0b1119; --line:#1b2633; --text:#e6e9ec; --muted:#8e9ba8;
+  --red:#3fe08a; --green:#3fe08a;
+  --font:"Bahnschrift","DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6}
+a{color:#6fe9a8;text-decoration:none}
+a:hover{text-decoration:underline}
+code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.88em;background:#111a24;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(5,8,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:28px}
+nav .brand{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--text);margin-right:auto}
+nav .brand span{color:var(--red)}
+nav a.l{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav a.l:hover{color:var(--text);text-decoration:none}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:4px;padding:2px}
+.langs button{background:none;border:0;color:var(--muted);font:600 12px var(--font);letter-spacing:.08em;padding:4px 7px;border-radius:3px;cursor:pointer}
+.langs button:hover{color:var(--text)}
+.langs button[aria-pressed="true"]{background:var(--red);color:#04170c}
+
+header.hero{max-width:1100px;margin:0 auto;padding:28px 24px 8px}
+header.hero img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.lead{max-width:780px;margin:28px auto 0;text-align:center}
+.lead p.big{font-size:22px;line-height:1.45;margin:0 0 14px}
+.lead p.lore{color:var(--muted);font-style:italic;margin:0}
+.cta{display:flex;gap:14px;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.btn.primary{background:var(--red);color:#04170c}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+
+section{max-width:1100px;margin:0 auto;padding:56px 24px 8px}
+h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+h3{font-size:28px;line-height:1.2;margin:0 0 22px;font-weight:600}
+h4{font-size:18px;margin:0 0 8px;font-weight:600;letter-spacing:.02em}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:6px;padding:20px 22px}
+.card p{margin:0;color:#c9d0d6}
+
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:16px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;background:#0e1620}
+tr:last-child td{border-bottom:0}
+td.t1{color:#8fb0c2} td.t2{color:#35b6cf} td.t3{color:#3fe08a}
+.tablewrap{overflow-x:auto}
+.note{font-size:15px;color:var(--muted);margin-top:12px}
+
+@media (max-width:820px){nav a.l{display:none}}
+
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.tech{grid-template-columns:1fr}}
+.tech .card{border-top-color:#2f6fa8}
+.tech ul{margin:0;padding-left:18px;color:#c9d0d6}
+.tech li{margin-bottom:6px}
+ol.steps{margin:0;padding-left:20px;color:#c9d0d6}
+ol.steps li{margin-bottom:8px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 26px}
+.stat{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.stat b{display:block;font-size:26px;font-weight:600}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+footer{max-width:1100px;margin:64px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="brand" href="#">Meal <span>Quality</span></a>
+  <a class="l" href="#gameplay" data-i18n="gameplay">Gameplay</a>
+  <a class="l" href="#rule" data-i18n="rule">The rule</a>
+  <a class="l" href="#tech" data-i18n="tech">Technical</a>
+  <a class="l" href="https://github.com/atgrau/SF-MealQuality">GitHub</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="de">DE</button>
+    <button type="button" data-lang="it">IT</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <img id="poster" src="img/title_en.jpg" width="1536" height="674" alt="Meal Quality 1.0: food and drink last 15, 30 or 60 minutes, by quality.">
+  <div class="lead"><p class="big" data-i18n="big">In Starfield, an apple and a home-cooked dinner keep you fed for the same 30 minutes. Now quality counts: 15, 30 or 60 minutes, for food and for drink.</p></div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/atgrau/SF-MealQuality/releases/latest" data-i18n="dl">Download 1.0</a>
+    <a class="btn ghost" href="https://github.com/atgrau/SF-MealQuality" data-i18n="gh">Source on GitHub</a>
+  </div>
+</header>
+
+<section id="gameplay">
+  <h2 data-i18n="gameplay">Gameplay</h2>
+  <h3 data-i18n="t1">Three qualities</h3>
+  <div class="tablewrap"><table>
+    <tr><th data-i18n="time">Time</th><th data-i18n="q">Typical items</th><th data-i18n="food">Food status</th><th data-i18n="drink">Drink status</th></tr>
+    <tr><td class="t1">15 <span data-i18n="min">min</span></td><td data-i18n="e.0">Produce, small packs, alcohol</td><td data-i18n="f.0">Fed</td><td data-i18n="d.0">Hydrated</td></tr>
+    <tr><td class="t2">30 <span data-i18n="min">min</span></td><td data-i18n="e.1">Restaurant meals, combo packs, tea, coffee, soft drinks</td><td data-i18n="f.1">Well Fed</td><td data-i18n="d.1">Well Hydrated</td></tr>
+    <tr><td class="t3">60 <span data-i18n="min">min</span></td><td data-i18n="e.2">Cooked food and crafted drinks</td><td data-i18n="f.2">Very Well Fed</td><td data-i18n="d.2">Very Well Hydrated</td></tr>
+  </table></div>
+  <p class="note" data-i18n="note1">Every item shows its own time. The bonuses are those of the base game, the same for the three qualities. It needs the Sustenance option turned on in Gameplay Options.</p>
+</section>
+
+<section id="rule">
+  <h2 data-i18n="rule">The rule</h2>
+  <h3 data-i18n="t2">Eating never takes time away</h3>
+  <div class="tablewrap"><table>
+    <tr><th data-i18n="left">Time left</th><th data-i18n="have">You have</th><th data-i18n="res">You keep</th></tr>
+    <tr><td>50 <span data-i18n="min">min</span></td><td data-i18n="x.0">an orange (15 min)</td><td class="t3">50 <span data-i18n="min">min</span></td></tr>
+    <tr><td>5 <span data-i18n="min">min</span></td><td data-i18n="x.1">an orange (15 min)</td><td class="t3">15 <span data-i18n="min">min</span></td></tr>
+    <tr><td>5 <span data-i18n="min">min</span></td><td data-i18n="x.2">a cooked meal (60 min)</td><td class="t3">60 <span data-i18n="min">min</span></td></tr>
+  </table></div>
+  <div style="height:20px"></div>
+  <div class="cards">
+    <div class="card"><h4 data-i18n="c.0.0">The longer one stays</h4><p data-i18n="c.0.1">A snack after a good meal does not shorten it. You still get the other effects of the snack.</p></div>
+    <div class="card"><h4 data-i18n="c.1.0">No stacking</h4><p data-i18n="c.1.1">Times do not add up, so ten oranges are not a feast.</p></div>
+    <div class="card"><h4 data-i18n="c.2.0">Food and drink apart</h4><p data-i18n="c.2.1">Each one has its own status and its own time.</p></div>
+  </div>
+</section>
+
+<section id="tech">
+  <h2 data-i18n="tech">Technical</h2>
+  <h3 data-i18n="t3">How it is built</h3>
+  <div class="stats">
+    <div class="stat"><b>286</b><span data-i18n="st.0">food and drink items covered</span></div>
+    <div class="stat"><b>0</b><span data-i18n="st.1">of them edited</span></div>
+    <div class="stat"><b>9</b><span data-i18n="st.2">languages</span></div>
+    <div class="stat"><b>0</b><span data-i18n="st.3">script extenders</span></div>
+  </div>
+  <div class="tech">
+    <div class="card"><h4 data-i18n="k.0.0">Shared effects</h4><p data-i18n="k.0.1">The game already sorts its food and drink into three tiers with shared magic effects, but all of them give the first one. The mod makes each tier use its own.</p></div>
+    <div class="card"><h4 data-i18n="k.1.0">Time left</h4><p data-i18n="k.1.1">A small Papyrus script reads the time left of the current status and only replaces it when the new one lasts as long or longer.</p></div>
+    <div class="card"><h4 data-i18n="k.2.0">Compatibility</h4><p data-i18n="k.2.1">No food or drink item is edited, so mods that change them keep working. New items are covered if they use the effects of the game, as those of Shattered Space do.</p></div>
+    <div class="card"><h4 data-i18n="k.3.0">Generated plugin</h4><p data-i18n="k.3.1">A Node.js tool writes the Small Master from <code>Starfield.esm</code> and the string tables of the game, with no manual Creation Kit work.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="foot">Meal Quality 1.0 · A mod for Starfield by Albert Grau</span>
+  <span><a href="https://github.com/atgrau/SF-MealQuality">GitHub</a></span>
+</footer>
+
+<script>
+const I18N = {
+ "en": {
+  "title": "Meal Quality · Starfield mod",
+  "desc": "Better food and drink keep you fed and hydrated for longer: 15, 30 or 60 minutes, by quality. In all 9 languages of the game.",
+  "gameplay": "Gameplay",
+  "rule": "The rule",
+  "tech": "Technical",
+  "alt": "Meal Quality 1.0: food and drink last 15, 30 or 60 minutes, by quality.",
+  "big": "In Starfield, an apple and a home-cooked dinner keep you fed for the same 30 minutes. Now quality counts: 15, 30 or 60 minutes, for food and for drink.",
+  "dl": "Download 1.0",
+  "gh": "Source on GitHub",
+  "t1": "Three qualities",
+  "q": "Typical items",
+  "time": "Time",
+  "food": "Food status",
+  "drink": "Drink status",
+  "e.0": "Produce, small packs, alcohol",
+  "e.1": "Restaurant meals, combo packs, tea, coffee, soft drinks",
+  "e.2": "Cooked food and crafted drinks",
+  "f.0": "Fed",
+  "f.1": "Well Fed",
+  "f.2": "Very Well Fed",
+  "d.0": "Hydrated",
+  "d.1": "Well Hydrated",
+  "d.2": "Very Well Hydrated",
+  "note1": "Every item shows its own time. The bonuses are those of the base game, the same for the three qualities. It needs the Sustenance option turned on in Gameplay Options.",
+  "t2": "Eating never takes time away",
+  "left": "Time left",
+  "have": "You have",
+  "res": "You keep",
+  "x.0": "an orange (15 min)",
+  "x.1": "an orange (15 min)",
+  "x.2": "a cooked meal (60 min)",
+  "min": "min",
+  "c.0.0": "The longer one stays",
+  "c.0.1": "A snack after a good meal does not shorten it. You still get the other effects of the snack.",
+  "c.1.0": "No stacking",
+  "c.1.1": "Times do not add up, so ten oranges are not a feast.",
+  "c.2.0": "Food and drink apart",
+  "c.2.1": "Each one has its own status and its own time.",
+  "t3": "How it is built",
+  "st.0": "food and drink items covered",
+  "st.1": "of them edited",
+  "st.2": "languages",
+  "st.3": "script extenders",
+  "k.0.0": "Shared effects",
+  "k.0.1": "The game already sorts its food and drink into three tiers with shared magic effects, but all of them give the first one. The mod makes each tier use its own.",
+  "k.1.0": "Time left",
+  "k.1.1": "A small Papyrus script reads the time left of the current status and only replaces it when the new one lasts as long or longer.",
+  "k.2.0": "Compatibility",
+  "k.2.1": "No food or drink item is edited, so mods that change them keep working. New items are covered if they use the effects of the game, as those of Shattered Space do.",
+  "k.3.0": "Generated plugin",
+  "k.3.1": "A Node.js tool writes the Small Master from <code>Starfield.esm</code> and the string tables of the game, with no manual Creation Kit work.",
+  "foot": "Meal Quality 1.0 · A mod for Starfield by Albert Grau"
+ },
+ "es": {
+  "title": "Meal Quality · Mod de Starfield",
+  "desc": "La buena comida y bebida te mantiene alimentado e hidratado más tiempo: 15, 30 o 60 minutos, según la calidad. En los 9 idiomas del juego.",
+  "gameplay": "Jugabilidad",
+  "rule": "La regla",
+  "tech": "Técnico",
+  "alt": "Meal Quality 1.0: la comida y la bebida duran 15, 30 o 60 minutos, según la calidad.",
+  "big": "En Starfield, una manzana y una cena casera te alimentan los mismos 30 minutos. Ahora la calidad cuenta: 15, 30 o 60 minutos, en comida y en bebida.",
+  "dl": "Descargar 1.0",
+  "gh": "Código en GitHub",
+  "t1": "Tres calidades",
+  "q": "Ejemplos",
+  "time": "Tiempo",
+  "food": "Estado de comida",
+  "drink": "Estado de bebida",
+  "e.0": "Fruta y verdura, envases pequeños, alcohol",
+  "e.1": "Platos de restaurante, menús, té, café, refrescos",
+  "e.2": "Comida cocinada y bebidas preparadas",
+  "f.0": "Alimentado",
+  "f.1": "Bien alimentado",
+  "f.2": "Muy bien alimentado",
+  "d.0": "Hidratado",
+  "d.1": "Bien hidratado",
+  "d.2": "Muy bien hidratado",
+  "note1": "Cada alimento muestra su propio tiempo. Las bonificaciones son las del juego base, iguales en las tres calidades. Necesita la opción de sustento activada en las opciones de juego.",
+  "t2": "Comer nunca te quita tiempo",
+  "left": "Te quedan",
+  "have": "Tomas",
+  "res": "Te quedas con",
+  "x.0": "una naranja (15 min)",
+  "x.1": "una naranja (15 min)",
+  "x.2": "un plato cocinado (60 min)",
+  "min": "min",
+  "c.0.0": "Se queda el más largo",
+  "c.0.1": "Picar algo después de una buena comida no la acorta. Los demás efectos de lo que piques se aplican igual.",
+  "c.1.0": "No se acumula",
+  "c.1.1": "Los tiempos no se suman: diez naranjas no son un banquete.",
+  "c.2.0": "Comida y bebida, aparte",
+  "c.2.1": "Cada una tiene su propio estado y su propio tiempo.",
+  "t3": "Cómo está hecho",
+  "st.0": "alimentos y bebidas incluidos",
+  "st.1": "de ellos editados",
+  "st.2": "idiomas",
+  "st.3": "extensores de scripts",
+  "k.0.0": "Efectos compartidos",
+  "k.0.1": "El juego ya reparte la comida y la bebida en tres niveles con efectos mágicos compartidos, pero todos dan el primero. El mod hace que cada nivel use el suyo.",
+  "k.1.0": "Tiempo restante",
+  "k.1.1": "Un pequeño script de Papyrus lee el tiempo que le queda al estado actual y solo lo sustituye si el nuevo dura lo mismo o más.",
+  "k.2.0": "Compatibilidad",
+  "k.2.1": "No se edita ningún alimento ni bebida, así que los mods que los cambian siguen funcionando. Los nuevos se incluyen si usan los efectos del juego, como los de Shattered Space.",
+  "k.3.0": "Plugin generado",
+  "k.3.1": "Una herramienta en Node.js escribe el Small Master a partir de <code>Starfield.esm</code> y las tablas de textos del juego, sin trabajo manual en el Creation Kit.",
+  "foot": "Meal Quality 1.0 · Un mod para Starfield de Albert Grau"
+ },
+ "fr": {
+  "title": "Meal Quality · Mod pour Starfield",
+  "desc": "Mieux manger et mieux boire dure plus longtemps : 15, 30 ou 60 minutes, selon la qualité. Dans les 9 langues du jeu.",
+  "gameplay": "Gameplay",
+  "rule": "La règle",
+  "tech": "Technique",
+  "alt": "Meal Quality 1.0 : nourriture et boissons durent 15, 30 ou 60 minutes, selon la qualité.",
+  "big": "Dans Starfield, une pomme et un dîner maison vous nourrissent les mêmes 30 minutes. Désormais, la qualité compte : 15, 30 ou 60 minutes, à manger comme à boire.",
+  "dl": "Télécharger 1.0",
+  "gh": "Code sur GitHub",
+  "t1": "Trois qualités",
+  "q": "Exemples",
+  "time": "Durée",
+  "food": "État (nourriture)",
+  "drink": "État (boisson)",
+  "e.0": "Fruits et légumes, petits paquets, alcool",
+  "e.1": "Plats de restaurant, menus, thé, café, sodas",
+  "e.2": "Plats cuisinés et boissons préparées",
+  "f.0": "Nourri",
+  "f.1": "Bien nourri",
+  "f.2": "Très bien nourri",
+  "d.0": "Hydraté",
+  "d.1": "Bien hydraté",
+  "d.2": "Très bien hydraté",
+  "note1": "Chaque aliment affiche sa propre durée. Les bonus sont ceux du jeu de base, identiques pour les trois qualités. L’option de subsistance doit être activée dans les options de jeu.",
+  "t2": "Manger ne fait jamais perdre de temps",
+  "left": "Il vous reste",
+  "have": "Vous prenez",
+  "res": "Vous gardez",
+  "x.0": "une orange (15 min)",
+  "x.1": "une orange (15 min)",
+  "x.2": "un plat cuisiné (60 min)",
+  "min": "min",
+  "c.0.0": "Le plus long reste",
+  "c.0.1": "Un en-cas après un bon repas ne le raccourcit pas. Ses autres effets s’appliquent quand même.",
+  "c.1.0": "Pas de cumul",
+  "c.1.1": "Les durées ne s’additionnent pas : dix oranges ne font pas un festin.",
+  "c.2.0": "Nourriture et boisson à part",
+  "c.2.1": "Chacune a son propre état et sa propre durée.",
+  "t3": "Comment c’est fait",
+  "st.0": "aliments et boissons couverts",
+  "st.1": "d’entre eux modifiés",
+  "st.2": "langues",
+  "st.3": "extenseurs de script",
+  "k.0.0": "Effets partagés",
+  "k.0.1": "Le jeu classe déjà nourriture et boissons en trois niveaux avec des effets magiques partagés, mais tous donnent le premier. Le mod fait utiliser à chaque niveau le sien.",
+  "k.1.0": "Temps restant",
+  "k.1.1": "Un petit script Papyrus lit le temps restant de l’état actuel et ne le remplace que si le nouveau dure autant ou plus.",
+  "k.2.0": "Compatibilité",
+  "k.2.1": "Aucun aliment ni boisson n’est modifié : les mods qui les changent continuent de fonctionner. Les nouveaux sont couverts s’ils utilisent les effets du jeu, comme ceux de Shattered Space.",
+  "k.3.0": "Plugin généré",
+  "k.3.1": "Un outil Node.js écrit le Small Master à partir de <code>Starfield.esm</code> et des tables de textes du jeu, sans travail manuel dans le Creation Kit.",
+  "foot": "Meal Quality 1.0 · Un mod pour Starfield par Albert Grau"
+ },
+ "de": {
+  "title": "Meal Quality · Starfield-Mod",
+  "desc": "Besseres Essen und Trinken hält länger an: 15, 30 oder 60 Minuten, je nach Qualität. In allen 9 Sprachen des Spiels.",
+  "gameplay": "Gameplay",
+  "rule": "Die Regel",
+  "tech": "Technik",
+  "alt": "Meal Quality 1.0: Essen und Trinken halten je nach Qualität 15, 30 oder 60 Minuten an.",
+  "big": "In Starfield machen ein Apfel und ein selbst gekochtes Abendessen gleich lange satt: 30 Minuten. Jetzt zählt Qualität: 15, 30 oder 60 Minuten, bei Essen und Trinken.",
+  "dl": "1.0 herunterladen",
+  "gh": "Quellcode auf GitHub",
+  "t1": "Drei Qualitäten",
+  "q": "Beispiele",
+  "time": "Dauer",
+  "food": "Status (Essen)",
+  "drink": "Status (Trinken)",
+  "e.0": "Obst und Gemüse, kleine Packungen, Alkohol",
+  "e.1": "Restaurantgerichte, Menüs, Tee, Kaffee, Limonaden",
+  "e.2": "Gekochte Gerichte und zubereitete Getränke",
+  "f.0": "Gesättigt",
+  "f.1": "Gut gesättigt",
+  "f.2": "Sehr gut gesättigt",
+  "d.0": "Hydriert",
+  "d.1": "Gut hydriert",
+  "d.2": "Sehr gut hydriert",
+  "note1": "Jeder Gegenstand zeigt seine eigene Dauer. Die Boni sind die des Grundspiels und bei allen drei Qualitäten gleich. Die Versorgungsoption muss in den Gameplay-Optionen eingeschaltet sein.",
+  "t2": "Essen kostet nie Zeit",
+  "left": "Verbleibend",
+  "have": "Du nimmst",
+  "res": "Du behältst",
+  "x.0": "eine Orange (15 Min)",
+  "x.1": "eine Orange (15 Min)",
+  "x.2": "ein gekochtes Gericht (60 Min)",
+  "min": "Min",
+  "c.0.0": "Der längere bleibt",
+  "c.0.1": "Ein Snack nach einer guten Mahlzeit verkürzt sie nicht. Seine übrigen Effekte wirken trotzdem.",
+  "c.1.0": "Kein Stapeln",
+  "c.1.1": "Zeiten werden nicht addiert: Zehn Orangen sind kein Festmahl.",
+  "c.2.0": "Essen und Trinken getrennt",
+  "c.2.1": "Beides hat seinen eigenen Status und seine eigene Dauer.",
+  "t3": "So ist es gebaut",
+  "st.0": "Speisen und Getränke abgedeckt",
+  "st.1": "davon bearbeitet",
+  "st.2": "Sprachen",
+  "st.3": "Script-Extender",
+  "k.0.0": "Gemeinsame Effekte",
+  "k.0.1": "Das Spiel teilt Essen und Trinken bereits mit gemeinsamen magischen Effekten in drei Stufen ein, aber alle geben die erste. Die Mod lässt jede Stufe ihre eigene nutzen.",
+  "k.1.0": "Restzeit",
+  "k.1.1": "Ein kleines Papyrus-Skript liest die Restzeit des aktuellen Status und ersetzt ihn nur, wenn der neue gleich lang oder länger dauert.",
+  "k.2.0": "Kompatibilität",
+  "k.2.1": "Keine Speise und kein Getränk wird bearbeitet, daher funktionieren Mods, die sie ändern, weiter. Neue sind abgedeckt, wenn sie die Effekte des Spiels nutzen, wie die aus Shattered Space.",
+  "k.3.0": "Generiertes Plugin",
+  "k.3.1": "Ein Node.js-Werkzeug schreibt den Small Master aus <code>Starfield.esm</code> und den Texttabellen des Spiels, ohne Handarbeit im Creation Kit.",
+  "foot": "Meal Quality 1.0 · Eine Mod für Starfield von Albert Grau"
+ },
+ "it": {
+  "title": "Meal Quality · Mod per Starfield",
+  "desc": "Cibo e bevande migliori durano di più: 15, 30 o 60 minuti, in base alla qualità. In tutte le 9 lingue del gioco.",
+  "gameplay": "Gameplay",
+  "rule": "La regola",
+  "tech": "Tecnica",
+  "alt": "Meal Quality 1.0: cibo e bevande durano 15, 30 o 60 minuti, in base alla qualità.",
+  "big": "In Starfield, una mela e una cena fatta in casa ti nutrono per gli stessi 30 minuti. Ora la qualità conta: 15, 30 o 60 minuti, per cibo e bevande.",
+  "dl": "Scarica 1.0",
+  "gh": "Codice su GitHub",
+  "t1": "Tre qualità",
+  "q": "Esempi",
+  "time": "Durata",
+  "food": "Stato (cibo)",
+  "drink": "Stato (bevande)",
+  "e.0": "Frutta e verdura, confezioni piccole, alcol",
+  "e.1": "Piatti da ristorante, menù, tè, caffè, bibite",
+  "e.2": "Piatti cucinati e bevande preparate",
+  "f.0": "Nutrito",
+  "f.1": "Ben nutrito",
+  "f.2": "Molto ben nutrito",
+  "d.0": "Idratato",
+  "d.1": "Ben idratato",
+  "d.2": "Molto ben idratato",
+  "note1": "Ogni alimento mostra la propria durata. I bonus sono quelli del gioco base, uguali per le tre qualità. L’opzione di sostentamento deve essere attiva nelle opzioni di gioco.",
+  "t2": "Mangiare non toglie mai tempo",
+  "left": "Ti restano",
+  "have": "Prendi",
+  "res": "Ti restano poi",
+  "x.0": "un’arancia (15 min)",
+  "x.1": "un’arancia (15 min)",
+  "x.2": "un piatto cucinato (60 min)",
+  "min": "min",
+  "c.0.0": "Resta il più lungo",
+  "c.0.1": "Uno spuntino dopo un buon pasto non lo accorcia. Gli altri effetti dello spuntino si applicano comunque.",
+  "c.1.0": "Nessun accumulo",
+  "c.1.1": "Le durate non si sommano: dieci arance non sono un banchetto.",
+  "c.2.0": "Cibo e bevande separati",
+  "c.2.1": "Ognuno ha il proprio stato e la propria durata.",
+  "t3": "Come è fatto",
+  "st.0": "cibi e bevande inclusi",
+  "st.1": "di questi modificati",
+  "st.2": "lingue",
+  "st.3": "script extender",
+  "k.0.0": "Effetti condivisi",
+  "k.0.1": "Il gioco divide già cibo e bevande in tre livelli con effetti magici condivisi, ma tutti danno il primo. La mod fa usare a ogni livello il proprio.",
+  "k.1.0": "Tempo rimasto",
+  "k.1.1": "Un piccolo script Papyrus legge il tempo rimasto dello stato attuale e lo sostituisce solo se il nuovo dura altrettanto o di più.",
+  "k.2.0": "Compatibilità",
+  "k.2.1": "Nessun cibo o bevanda viene modificato, quindi le mod che li cambiano continuano a funzionare. Quelli nuovi sono inclusi se usano gli effetti del gioco, come quelli di Shattered Space.",
+  "k.3.0": "Plugin generato",
+  "k.3.1": "Uno strumento Node.js scrive lo Small Master da <code>Starfield.esm</code> e dalle tabelle di testo del gioco, senza lavoro manuale nel Creation Kit.",
+  "foot": "Meal Quality 1.0 · Una mod per Starfield di Albert Grau"
+ }
+};
+function setLang(lang) {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]').content = t.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t[e.dataset.i18n]; });
+  const poster = document.getElementById('poster');
+  poster.src = 'img/title_' + lang + '.jpg';
+  poster.alt = t.alt;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+let saved = new URLSearchParams(location.search).get('lang');
+try { saved = saved || localStorage.getItem('lang'); } catch (e) {}
+const wanted = [saved, ...(navigator.languages || [])].filter(Boolean).map(l => l.slice(0, 2).toLowerCase());
+setLang(wanted.find(l => I18N[l]) || 'en');
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+}));
+</script>
+</body>
+</html>

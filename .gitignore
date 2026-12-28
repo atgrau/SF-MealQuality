@@ -1,0 +1,12 @@
+# Build output
+output/
+
+# Base game script sources (Bethesda): unzipped by src/Build.cmd
+src/Base/
+
+# Claude Code settings
+.claude/
+
+# OS
+Thumbs.db
+desktop.ini

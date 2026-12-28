@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{background:#05080d;color:#eee;font-family:Bahnschrift,sans-serif;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0}
+.a{position:absolute}
+.t{font-family:"Arial Black",Impact;font-weight:900;line-height:.92;letter-spacing:-.02em;text-transform:uppercase;color:#ece9e2;text-shadow:0 4px 24px #000}
+.t b{color:#3fe08a;font-weight:900;display:block}
+.tag{letter-spacing:.16em;color:#aeb6bd;text-transform:uppercase}
+.lg{display:inline-flex;align-items:center;gap:.55em;font-weight:600;letter-spacing:.06em;white-space:nowrap;text-transform:uppercase;border:1.5px solid #3fe08a;border-radius:99px;background:#050a12d9;color:#fff;padding:.32em .85em}.lg svg{width:1.15em;height:1.15em;fill:none;stroke:#3fe08a;stroke-width:1.8}.lg i{font-style:normal;color:#3fe08a}
+.haz{height:20px;background:linear-gradient(#2f5c94 0 25%,#e3b448 25% 50%,#dd6b2f 50% 75%,#c4263a 75%)}
+.dials{display:flex}
+.d{text-align:center}.d svg{display:block;margin:0 auto}
+.d h4{text-transform:uppercase;font-weight:600;letter-spacing:.04em;line-height:1.15}.d p{color:#aeb6bd;line-height:1.3}
+.panel{border:1.5px solid #3fe08a;border-radius:6px;background:#080d14ee;padding:16px 20px}
+.panel h2{font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.panel h2 b{color:#35b6cf;font-weight:600}
+.panel p{font-size:15.5px;color:#c9d0d6;margin-top:8px;padding-left:10px}.panel hr{border:0;border-top:1px solid #26333f;margin:15px 0}
+.f{border-left:3px solid #3fe08a;padding-left:16px}.f h3{font-size:20px;text-transform:uppercase;font-weight:600;line-height:1.2}.f h3 b{display:block;color:#3fe08a}.f p{font-size:16px;line-height:1.35;color:#c9d0d6;margin-top:6px}
+</style><canvas id="k"></canvas><div id="r"></div><script>
+// poster.html?l=en|es|fr|de|it  -> title (1536x674);  &t=1 -> thumbnail (1536x1024)
+const q=new URLSearchParams(location.search),L=q.get('l')||'en',T=q.get('t');
+const W=1536,H=T?1024:674;document.body.style.cssText=`width:${W}px;height:${H}px`;
+const X={
+en:{tag:'Eat better. Last longer.',lg:'9 languages',n:['Fed','Well fed','Very well fed'],e:['Produce, snacks','Restaurant meals','Home cooking'],h:'Very well hydrated',p:['+30% health','+25% carry capacity','+15% melee damage'],w:['+30% O2 recovery','+25% reload speed','+15% sneak attack damage'],f:[['Better food,','more time','15, 30 or 60 minutes, for food and for drink.'],['A snack never','costs you time','The longer status always stays.'],['Every item,','none edited','Light, and friendly to other mods.']],end:'Not all calories are equal.'},
+es:{tag:'Come mejor. Aguanta más.',lg:'9 idiomas',n:['Alimentado','Bien alimentado','Muy bien alimentado'],e:['Fruta, aperitivos','Restaurantes','Cocina casera'],h:'Muy bien hidratado',p:['+30 % a la salud','+25 % a la capacidad de carga','+15 % al daño cuerpo a cuerpo'],w:['+30 % recuperación de O2','+25 % velocidad de recarga','+15 % daño por sigilo'],f:[['Mejor comida,','más tiempo','15, 30 o 60 minutos, en comida y en bebida.'],['Picar algo nunca','te quita tiempo','Siempre se queda el estado más largo.'],['Todos los alimentos,','ninguno editado','Ligero y compatible con otros mods.']],end:'No todas las calorías son iguales.'},
+fr:{tag:'Mangez mieux. Tenez plus.',lg:'9 langues',n:['Nourri','Bien nourri','Très bien nourri'],e:['Fruits, en-cas','Restaurants','Cuisine maison'],h:'Très bien hydraté',p:['+30 % de santé','+25 % de capacité de charge','+15 % de dégâts de mêlée'],w:['+30 % de récupération d’O2','+25 % de vitesse de recharge','+15 % de dégâts furtifs'],f:[['Mieux manger,','plus longtemps','15, 30 ou 60 minutes, à manger comme à boire.'],['Un en-cas ne coûte','jamais de temps','L’état le plus long reste toujours.'],['Tous les aliments,','aucun modifié','Léger et compatible avec d’autres mods.']],end:'Toutes les calories ne se valent pas.'},
+de:{tag:'Besser essen. Länger durchhalten.',lg:'9 Sprachen',n:['Gesättigt','Gut gesättigt','Sehr gut gesättigt'],e:['Obst, Snacks','Restaurants','Selbst gekocht'],h:'Sehr gut hydriert',p:['+30 % Gesundheit','+25 % Traglast','+15 % Nahkampfschaden'],w:['+30 % O2-Erholung','+25 % Nachladetempo','+15 % Schleichangriffsschaden'],f:[['Besseres Essen,','mehr Zeit','15, 30 oder 60 Minuten, bei Essen und Trinken.'],['Ein Snack kostet','nie Zeit','Der längere Status bleibt immer.'],['Alle Lebensmittel,','keins bearbeitet','Leicht und verträglich mit anderen Mods.']],end:'Kalorie ist nicht gleich Kalorie.'},
+it:{tag:'Mangia meglio. Resisti di più.',lg:'9 lingue',n:['Nutrito','Ben nutrito','Molto ben nutrito'],e:['Frutta, spuntini','Ristoranti','Cucina casalinga'],h:'Molto ben idratato',p:['+30% salute','+25% capacità di carico','+15% danni in mischia'],w:['+30% recupero O2','+25% velocità di ricarica','+15% danni furtivi'],f:[['Cibo migliore,','più tempo','15, 30 o 60 minuti, per cibo e bevande.'],['Uno spuntino non','toglie mai tempo','Resta sempre lo stato più lungo.'],['Tutti gli alimenti,','nessuno modificato','Leggero e compatibile con altre mod.']],end:'Non tutte le calorie sono uguali.'}}[L];
+const C=['#5b7f93','#35b6cf','#3fe08a'];
+const dial=(i,s)=>{const m=[15,30,60][i],r=84,c=2*Math.PI*r;let k='';for(let j=0;j<12;j++){const a=j*Math.PI/6,o=j%3?66:62;k+=`<line x1="${100+70*Math.sin(a)}" y1="${100-70*Math.cos(a)}" x2="${100+o*Math.sin(a)}" y2="${100-o*Math.cos(a)}"/>`}
+return `<svg width="${s}" height="${s}" viewBox="0 0 200 200" style="overflow:visible"><circle cx="100" cy="100" r="96" fill="#070c13dd"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="#1b2a38" stroke-width="15"/><circle cx="100" cy="100" r="${r}" fill="none" stroke="${C[i]}" stroke-width="15" stroke-dasharray="${c*m/60} ${c}" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 7px ${C[i]}99)"/><g stroke="#3c4c5a" stroke-width="2.5">${k}</g><text x="100" y="116" text-anchor="middle" font-size="60" font-weight="700" fill="#fff" font-family="Bahnschrift">${m}</text><text x="100" y="140" text-anchor="middle" font-size="19" letter-spacing="3" fill="#aeb6bd" font-family="Bahnschrift">MIN</text></svg>`};
+const dials=(s,w,g,h,p)=>`<div class="dials" style="gap:${g}px">${[0,1,2].map(i=>`<div class="d" style="width:${w}px">${dial(i,s)}<h4 style="font-size:${h}px;color:${C[i]};margin-top:${h}px">${X.n[i]}</h4>${p?`<p style="font-size:${p}px;margin-top:5px">${X.e[i]}</p>`:''}</div>`).join('')}</div>`;
+const LG=`<span class="lg"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2.6 8.5h18.8M2.6 15.5h18.8"/></svg>${X.lg}<i>EN · ES · FR · DE · IT · PL · PT · JA · ZH</i></span>`;
+r.innerHTML=T?`
+<div class="a" style="left:0;right:0;top:28px;text-align:center;font-size:26px">${LG}</div>
+<div class="a t" style="left:0;right:0;top:78px;text-align:center;font-size:190px">Meal <b>Quality</b></div>
+<div class="a haz" style="left:0;right:0;top:456px"></div>
+<div class="a tag" style="left:0;right:0;top:496px;text-align:center;font-size:36px">${X.tag}</div>
+<div class="a" style="left:153px;top:580px">${dials(300,390,30,32,0)}</div>`:`
+<div class="a t" style="left:64px;top:62px;font-size:118px">Meal <b>Quality</b></div>
+<div class="a haz" style="left:0;width:650px;top:306px"></div>
+<div class="a tag" style="left:66px;top:344px;font-size:${X.tag.length>30?18:21}px">${X.tag}</div>
+<div class="a" style="left:64px;top:386px;font-size:15px">${LG}</div>
+<div class="a" style="left:672px;top:76px">${dials(136,142,6,17,14.5)}</div>
+<div class="a panel" style="left:1137px;top:58px;width:350px"><h2>${X.n[2]}<b>59:59</b></h2>${X.p.map(p=>`<p>${p}</p>`).join('')}<hr><h2>${X.h}<b>59:59</b></h2>${X.w.map(p=>`<p>${p}</p>`).join('')}</div>
+${X.f.map((f,i)=>`<div class="a f" style="left:${66+i*476}px;top:456px;width:430px"><h3>${f[0]}<b>${f[1]}</b></h3><p>${f[2]}</p></div>`).join('')}
+<div class="a" style="left:0;right:0;top:606px;text-align:center;letter-spacing:.32em;text-transform:uppercase;font-size:20px">${X.end}</div>`;
+k.width=W;k.height=H;const g=k.getContext('2d');let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+let G=g.createRadialGradient(W*.55,H*.2,0,W*.55,H*.2,W*.7);G.addColorStop(0,'#16304a');G.addColorStop(.5,'#0a1521');G.addColorStop(1,'#04070b');g.fillStyle=G;g.fillRect(0,0,W,H);
+for(let i=0;i<900;i++){g.globalAlpha=R()*.8;g.fillStyle=R()<.15?'#ffd9a0':'#cfe2ff';const z=R()**6*2.2+.4;g.beginPath();g.arc(R()*W,R()*H,z,0,7);g.fill()}g.globalAlpha=1;
+const pl=(x,y,d,c1)=>{g.save();g.shadowColor='#6fb4ee';g.shadowBlur=50;g.fillStyle='#0a1420';g.beginPath();g.arc(x,y,d,0,7);g.fill();g.restore();g.save();g.beginPath();g.arc(x,y,d,0,7);g.clip();for(let i=0;i<260;i++){g.globalAlpha=.10;g.fillStyle=R()<.5?c1:'#000';g.beginPath();g.ellipse(x-d+R()*2*d,y-d+R()*2*d,R()*d*.4,R()*d*.06,-.3,0,7);g.fill()}g.globalAlpha=1;const h=g.createRadialGradient(x-d*.5,y-d*.6,d*.1,x,y,d*1.05);h.addColorStop(0,'#4fae7a55');h.addColorStop(.6,'#04070bcc');h.addColorStop(1,'#04070b');g.fillStyle=h;g.fillRect(x-d,y-d,2*d,2*d);g.restore()};
+T?(pl(1400,190,250,'#3f9a6a'),pl(70,560,120,'#5a86b0')):(pl(1010,720,420,'#3f9a6a'));
+g.fillStyle='#04070b88';if(!T)g.fillRect(0,436,W,H);
+</script>
