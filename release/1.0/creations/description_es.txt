@@ -1,0 +1,30 @@
+Come mejor. Aguanta más.
+
+La buena comida y bebida te mantiene alimentado e hidratado más tiempo. En el juego base todo da 30 minutos, desde una manzana hasta una cena casera. Ahora son 15, 30 o 60, según la calidad.
+
+Necesita la opción de sustento activada en las Opciones de juego.
+
+TRES CALIDADES
+• 15 minutos (Alimentado / Hidratado): fruta y verdura, envases pequeños, alcohol.
+• 30 minutos (Bien alimentado / Bien hidratado): comidas corrientes, carnes, multipacks, té, café, refrescos.
+• 60 minutos (Muy bien alimentado / Muy bien hidratado): recetas elaboradas y bebidas preparadas.
+
+El tiempo depende del plato, no de dónde lo consigas: algunos restaurantes venden comida de 60 minutos, y unas pocas recetas que puedes cocinar dan 30.
+
+Cada alimento muestra su propio tiempo. Las bonificaciones son las del juego base, iguales en las tres calidades.
+
+COMER NUNCA TE QUITA TIEMPO
+• Te quedan 50 min y tomas una naranja (15 min): conservas 50 min.
+• Te quedan 5 min y tomas una naranja (15 min): pasas a 15 min.
+• Te quedan 5 min y tomas un plato elaborado (60 min): pasas a 60 min.
+
+Se queda el estado más largo, y los tiempos no se suman. La comida y la bebida van aparte. Los demás efectos de lo que comes se aplican siempre.
+
+CONVIENE SABER
+• Si ya estás alimentado o hidratado cuando la instalas, lo primero que comas o bebas puede sustituir ese estado, aunque dure menos.
+• En los 9 idiomas del juego: español, inglés, francés, alemán, italiano, polaco, portugués de Brasil, japonés y chino simplificado.
+
+COMPATIBILIDAD
+No se edita ningún alimento ni bebida, así que las Creations que los cambian siguen funcionando. Los nuevos se incluyen si usan los efectos de sustento del juego, como los de Shattered Space. Si dos Creations cambian el propio sistema de sustento, gana la última en cargarse.
+
+Desinstalar: quita la Creation. La comida y la bebida vuelven a dar 30 minutos.
