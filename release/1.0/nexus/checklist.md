@@ -19,7 +19,7 @@ Textos para copiar en inglés. Pasos en orden.
 
 ## 3. Images
 
-- **Thumbnail / primera imagen:** `images/thumbnail_1.0.png`
+- **Thumbnail / primera imagen:** `images/title_1.0.png`
 - **Header y galería:** `images/title_1.0.png`
 - Opcional, galería en otros idiomas: `docs/img/title_es.jpg`, `title_fr.jpg`, `title_de.jpg`, `title_it.jpg`
 - Si el mod, las imágenes o los textos se hicieron con ayuda de IA, márcalo en la casilla de contenido generado por IA.

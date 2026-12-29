@@ -8,7 +8,7 @@ $url = 'file:///' + ("$PSScriptRoot\poster.html" -replace '\\', '/' -replace ' '
 $jpg = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object MimeType -eq 'image/jpeg'
 $opt = New-Object Drawing.Imaging.EncoderParameters 1
 $opt.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), 90L
-$jobs = @(@{ n = 'thumbnail'; q = 'l=en&t=1'; h = 1024 }) + ('en', 'es', 'fr', 'de', 'it' | ForEach-Object { @{ n = "title_$_"; q = "l=$_"; h = 674 } })
+$jobs = @('en', 'es', 'fr', 'de', 'it' | ForEach-Object { @{ n = "title_$_"; q = "l=$_"; h = 674 } })
 foreach ($j in $jobs) {
   $png = "$tmp\$($j.n).png"
   $a = "--headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --user-data-dir=`"$tmp\profile`" --window-size=1536,$($j.h) --screenshot=`"$png`" `"$url`?$($j.q)`""
@@ -17,6 +17,5 @@ foreach ($j in $jobs) {
   $img.Save("$PSScriptRoot\..\docs\img\$($j.n).jpg", $jpg, $opt)
   $img.Dispose()
 }
-Copy-Item "$tmp\thumbnail.png" "$PSScriptRoot\thumbnail_1.0.png" -Force
 Copy-Item "$tmp\title_en.png" "$PSScriptRoot\title_1.0.png" -Force
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
