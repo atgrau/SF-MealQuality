@@ -2,7 +2,7 @@
 
 ![Meal Quality 1.0](images/title_1.0.png)
 
-**[Website](https://atgrau.github.io/SF-MealQuality/)** · **[Download](https://github.com/atgrau/SF-MealQuality/releases/latest)**
+**[Website](https://atgrau.github.io/SF-MealQuality/)** · **[Nexus Mods](https://www.nexusmods.com/starfield/mods/19318)** · **[Download](https://github.com/atgrau/SF-MealQuality/releases/latest)**
 
 Better food and drink keep you fed and hydrated for longer. In the base game everything gives 30 minutes, from an apple to a home-cooked dinner. Now it is 15, 30 or 60, by quality.
 
