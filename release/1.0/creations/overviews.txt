@@ -1,9 +1,0 @@
-EN: Better food and drink keep you fed and hydrated for longer: 15, 30 or 60 minutes, by quality. A snack never shortens a longer status.
-ES: La buena comida y bebida te mantiene alimentado e hidratado más tiempo: 15, 30 o 60 minutos, según la calidad. Picar algo nunca te quita tiempo.
-FR: Mieux manger et mieux boire dure plus longtemps : 15, 30 ou 60 minutes, selon la qualité. Un en-cas ne fait jamais perdre de temps.
-DE: Besseres Essen und Trinken hält länger an: 15, 30 oder 60 Minuten, je nach Qualität. Ein Snack verkürzt nie einen längeren Status.
-IT: Cibo e bevande migliori durano di più: 15, 30 o 60 minuti, in base alla qualità. Uno spuntino non accorcia mai uno stato più lungo.
-PL: Lepsze jedzenie i napoje działają dłużej: 15, 30 lub 60 minut, zależnie od jakości. Przekąska nigdy nie skraca dłuższego stanu.
-PTBR: Comida e bebida melhores duram mais: 15, 30 ou 60 minutos, conforme a qualidade. Um lanche nunca encurta um estado mais longo.
-JA: 良い食べ物や飲み物ほど効果が長続きします。品質に応じて15分、30分、60分。軽食で長い効果が短くなることはありません。
-ZHHANS: 食物和饮品越好，效果越持久：按品质分为15、30或60分钟。吃点零食绝不会缩短更长的状态。

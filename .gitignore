@@ -13,3 +13,7 @@ desktop.ini
 
 # Notes and images for the mod page
 release/*/nexus/
+
+# Texts and images for Creations
+release/*/creations/
+images/creations/
