@@ -10,3 +10,6 @@ src/Base/
 # OS
 Thumbs.db
 desktop.ini
+
+# Notes and images for the mod page
+release/*/nexus/
